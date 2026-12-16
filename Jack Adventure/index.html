@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jack Adventure 2.0</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="game-wrap">
+  <canvas id="game"></canvas>
+  <button id="global-logout" class="global-logout hidden" type="button">SAIR DA CONTA</button>
+
+  <!-- ================= HUD ================= -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-left">
+        <div class="stat-bar">
+          <span class="stat-label">HP</span>
+          <div class="bar"><div id="hp-fill" class="fill hp"></div></div>
+          <span id="hp-text" class="stat-val">100</span>
+        </div>
+        <div class="stat-bar">
+          <span class="stat-label" id="warm-label">FRIO</span>
+          <div class="bar"><div id="warm-fill" class="fill warm"></div></div>
+          <span id="warm-text" class="stat-val">100</span>
+        </div>
+        <div id="items-row">
+          <div class="item-slot"><span class="key">Q</span><span class="ico">✚</span><span id="item-med">1</span></div>
+          <div class="item-slot"><span class="key">F</span><span class="ico">🧪</span><span id="item-flask">1</span></div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div id="phase-name">NEVE</div>
+        <div id="clock-wrap"><span id="daynight-icon">☀️</span> <span id="clock">DIA 1 · 2:30</span></div>
+        <div id="dist-wrap">
+          Distância: <span id="dist">0</span> m
+          <span class="sep">·</span> Checkpoint: <span id="checkpoint">0</span> m
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div id="coins-wrap"><span class="coin-icon">◉</span> <span id="coins">0</span></div>
+        <div id="weapon-wrap"><span id="weapon-name">Espingarda Velha</span></div>
+        <div id="ammo-wrap"><span id="ammo">6</span> / <span id="ammo-max">6</span></div>
+      </div>
+    </div>
+
+    <div id="wave-info"></div>
+    <div id="toast-area"></div>
+    <div id="save-flash">salvo</div>
+    <div id="hint">WASD mover · Mouse mirar · <b>E</b> porta/loja · <b>R</b> recarregar · <b>P</b> pausar</div>
+  </div>
+
+  <!-- ================= BANNER ================= -->
+  <div id="banner" class="hidden">
+    <div id="banner-title">NEVE</div>
+    <div id="banner-sub"></div>
+  </div>
+
+  <!-- ================= TELA DE LOGIN / CADASTRO ================= -->
+  <div id="auth-overlay" class="overlay">
+    <div class="panel small auth-panel">
+      <h1 class="title">JACK <span>ADVENTURE</span></h1>
+      <p class="subtitle" id="auth-subtitle">Conecte sua conta para salvar no MySQL</p>
+
+      <div id="auth-error" class="auth-msg danger hidden"></div>
+      <div id="auth-success" class="auth-msg good hidden"></div>
+
+      <!-- FORMULÁRIO DE LOGIN -->
+      <form id="form-login" class="auth-form">
+        <div class="field">
+          <label for="login-username">USUÁRIO OU E-MAIL</label>
+          <input type="text" id="login-username" placeholder="Digite seu usuário" required />
+        </div>
+        <div class="field">
+          <label for="login-password">SENHA</label>
+          <input type="password" id="login-password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn big full-width">ENTRAR NO JOGO</button>
+        <p class="auth-toggle">Ainda não tem uma conta? <a href="javascript:void(0)" id="link-to-register">Cadastre-se aqui</a></p>
+      </form>
+
+      <!-- FORMULÁRIO DE CADASTRO -->
+      <form id="form-register" class="auth-form hidden" method="post">
+        <div class="field">
+          <label for="reg-username">NOME DE USUÁRIO</label>
+          <input type="text" id="reg-username" placeholder="Ex: JackSurvivor" required />
+        </div>
+        <div class="field">
+          <label for="reg-email">E-MAIL</label>
+          <input type="email" id="reg-email" placeholder="jack@adventure.com" required />
+        </div>
+        <div class="field">
+          <label for="reg-password">SENHA</label>
+          <input type="password" id="reg-password" placeholder="Mínimo 6 caracteres" minlength="6" required />
+        </div>
+        <button type="submit" class="btn big full-width">CRIAR CONTA E JOGAR</button>
+        <p class="auth-toggle">Já possui uma conta? <a href="javascript:void(0)" id="link-to-login">Fazer Login</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MENU PRINCIPAL ================= -->
+  <div id="menu" class="overlay hidden">
+    <div class="panel">
+      <h1 class="title">JACK <span>ADVENTURE</span></h1>
+      <p class="subtitle">Da neve ao Abismo Sombrio · 10 biomas · abrigos com porta · checkpoints</p>
+      <div id="menu-story"></div>
+
+      <div class="slot-picker">
+        <span>Slot de save:</span>
+        <button class="slot-pick active" data-slot="1">1</button>
+        <button class="slot-pick" data-slot="2">2</button>
+        <button class="slot-pick" data-slot="3">3</button>
+      </div>
+      <div id="menu-save-info"></div>
+
+      <button id="btn-start" class="btn big">NOVA JORNADA</button>
+      <button id="btn-continue" class="btn" disabled>CONTINUAR</button>
+      <button id="btn-saves" class="btn ghost">GERENCIAR SAVES</button>
+
+      <div class="controls-help">
+        <div><b>WASD</b> mover</div>
+        <div><b>Mouse</b> mirar/atirar</div>
+        <div><b>E</b> abrir porta / loja</div>
+        <div><b>R</b> recarregar</div>
+        <div><b>Shift</b> esquiva</div>
+        <div><b>Q</b> kit médico</div>
+        <div><b>F</b> frasco térmico</div>
+        <div><b>1-9</b> trocar arma</div>
+        <div><b>F5</b> salvar · <b>P</b> pausar</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SAVES ================= -->
+  <div id="saves" class="overlay hidden">
+    <div class="panel wide">
+      <h2>BANCO DE DADOS · SAVES</h2>
+      <p class="shop-sub">Seu progresso fica gravado no navegador (IndexedDB, com espelho em localStorage). Exporte para levar em arquivo.</p>
+      <div id="slot-list" class="slot-list"></div>
+      <input type="file" id="file-import" accept="application/json" hidden />
+      <div class="row-btns">
+        <button id="btn-import" class="btn ghost">IMPORTAR ARQUIVO</button>
+        <button id="btn-saves-back" class="btn">VOLTAR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LOJA ================= -->
+  <div id="shop" class="overlay hidden">
+    <div class="panel wide">
+      <h2>⚔ LOJA DE ARMAS</h2>
+      <p class="shop-sub">O comerciante atende no balcão. Escolha bem — o Abismo não perdoa.</p>
+      <div class="shop-coins">Moedas: <span id="shop-coins">0</span> ◉</div>
+      <div class="shop-tabs">
+        <button class="shop-tab active" data-tab="weapons">ARMAS</button>
+        <button class="shop-tab" data-tab="clothing">ROUPAS</button>
+        <button class="shop-tab" data-tab="shelter">ABRIGOS</button>
+        <button class="shop-tab" data-tab="items">ITENS</button>
+      </div>
+      <div id="shop-items" class="shop-grid"></div>
+      <button id="btn-close-shop" class="btn">SAIR (E / ESC)</button>
+    </div>
+  </div>
+
+  <!-- ================= MORTE / CHECKPOINT ================= -->
+  <div id="death" class="overlay hidden soft">
+    <div class="panel small">
+      <h2 class="danger">JACK CAIU</h2>
+      <p id="death-msg"></p>
+      <p id="death-loss" class="loss"></p>
+      <div class="respawn-bar"><div class="respawn-fill"></div></div>
+      <p class="tiny">Voltando ao último abrigo…</p>
+    </div>
+  </div>
+
+  <!-- ================= PAUSE ================= -->
+  <div id="pause" class="overlay hidden">
+    <div class="panel">
+      <h2>PAUSADO</h2>
+      <div id="pause-stats" class="stat-list"></div>
+      <button id="btn-resume" class="btn big">CONTINUAR</button>
+      <button id="btn-save-pause" class="btn">SALVAR AGORA (F5)</button>
+      <button id="btn-slots-pause" class="btn ghost">SAVES</button>
+      <button id="btn-menu-pause" class="btn ghost">MENU PRINCIPAL</button>
+      <button id="btn-restart-pause" class="btn danger">RECOMEÇAR</button>
+    </div>
+  </div>
+
+  <!-- ================= GAME OVER ================= -->
+  <div id="gameover" class="overlay hidden">
+    <div class="panel">
+      <h2 class="danger">FIM DA JORNADA</h2>
+      <p>As feras venceram. Jack recomeça do zero.</p>
+      <div id="go-stats" class="stat-list"></div>
+      <button id="btn-restart" class="btn big">TENTAR NOVAMENTE</button>
+    </div>
+  </div>
+
+  <!-- ================= VITÓRIA ================= -->
+  <div id="victory" class="overlay hidden">
+    <div class="panel">
+      <h2 class="win">JACK SOBREVIVEU!</h2>
+      <p>KONGAR caiu. O portão do Abismo se abriu e Jack cruzou para a luz.</p>
+      <div id="win-stats" class="stat-list"></div>
+      <button id="btn-restart-win" class="btn big">JOGAR DE NOVO</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/db.js"></script>
+<script src="js/world.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/render.js"></script>
+<script src="js/render2.js"></script>
+<script src="js/game.js"></script>
+
+<!-- ================= LÓGICA DE AUTENTICAÇÃO DIRETA (INLINE) ================= -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const formLogin = document.getElementById('form-login');
+  const formRegister = document.getElementById('form-register');
+  const linkRegister = document.getElementById('link-to-register');
+  const linkLogin = document.getElementById('link-to-login');
+  const authOverlay = document.getElementById('auth-overlay');
+  const mainMenu = document.getElementById('menu');
+  const logoutButton = document.getElementById('global-logout');
+  if (logoutButton) {
+    logoutButton.classList.add('hidden');
+    logoutButton.addEventListener('click', async function() {
+      logoutButton.disabled = true;
+      try {
+        if (typeof saveGame === 'function') await saveGame(true);
+      } catch (e) {}
+      if (window.DB && typeof DB.setCurrentUser === 'function') DB.setCurrentUser(null);
+      window.location.reload();
+    });
+  }
+
+  function showMsg(type, text) {
+    const err = document.getElementById('auth-error');
+    const succ = document.getElementById('auth-success');
+    err.classList.add('hidden');
+    succ.classList.add('hidden');
+    if (type === 'error') {
+      err.textContent = text;
+      err.classList.remove('hidden');
+    } else {
+      succ.textContent = text;
+      succ.classList.remove('hidden');
+    }
+  }
+
+  // Alternar para Cadastro
+  if (linkRegister) {
+    linkRegister.onclick = function(e) {
+      e.preventDefault();
+      formLogin.classList.add('hidden');
+      formRegister.classList.remove('hidden');
+      document.getElementById('auth-error').classList.add('hidden');
+      document.getElementById('auth-success').classList.add('hidden');
+    };
+  }
+
+  // Alternar para Login
+  if (linkLogin) {
+    linkLogin.onclick = function(e) {
+      e.preventDefault();
+      formRegister.classList.add('hidden');
+      formLogin.classList.remove('hidden');
+      document.getElementById('auth-error').classList.add('hidden');
+      document.getElementById('auth-success').classList.add('hidden');
+    };
+  }
+
+  // Função genérica para enviar requisições com diagnóstico exato de erro
+  async function sendAuthRequest(action, payload) {
+    try {
+      const res = await fetch('api.php?action=' + action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (res.status === 404) {
+        showMsg('error', 'O arquivo "api.php" não foi encontrado na pasta "Jack Adventure". Verifique se o arquivo existe.');
+        return;
+      }
+
+      const rawText = await res.text();
+      let data;
+      try {
+        data = JSON.parse(rawText);
+      } catch (jsonErr) {
+        showMsg('error', 'Erro no servidor PHP: ' + rawText.substring(0, 100));
+        return;
+      }
+
+      if (data.success) {
+        if (window.DB && typeof DB.setCurrentUser === 'function') {
+          DB.setCurrentUser({ username: payload.username || payload.email || '' });
+        }
+        if (logoutButton) logoutButton.classList.remove('hidden');
+        showMsg('success', data.message || 'Sucesso! Liberando o jogo...');
+        setTimeout(() => {
+          authOverlay.classList.add('hidden');
+          mainMenu.classList.remove('hidden');
+        }, 1000);
+      } else {
+        showMsg('error', data.message || 'Erro ao processar solicitação.');
+      }
+    } catch (err) {
+      showMsg('error', 'Erro ao conectar. Verifique se o Apache e MySQL estão Ativos (verdes) no XAMPP.');
+    }
+  }
+
+  // Enviar Login
+  if (formLogin) {
+    formLogin.onsubmit = function(e) {
+      e.preventDefault();
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+      sendAuthRequest('login', { username, password });
+    };
+  }
+
+  // Enviar Cadastro
+  if (formRegister) {
+    formRegister.onsubmit = function(e) {
+      e.preventDefault();
+      const username = document.getElementById('reg-username').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const password = document.getElementById('reg-password').value;
+      sendAuthRequest('register', { username, email, password });
+    };
+  }
+});
+</script>
+</body>
+</html>

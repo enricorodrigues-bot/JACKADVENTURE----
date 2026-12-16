@@ -1,0 +1,5 @@
+CORREÇÃO JACK ADVENTURE 2.0
+
+Esta versão corrige o erro DB.getMeta is not a function substituindo js/db.js pela versão completa compatível com game.js. Também mantém o botão SAIR DA CONTA, exibido após login e fixo no canto superior direito.
+
+Instalação: substitua a pasta antiga dentro de C:\xampp\htdocs\2025\ pelo conteúdo desta pasta. Abra pelo localhost, não pelo arquivo direto.

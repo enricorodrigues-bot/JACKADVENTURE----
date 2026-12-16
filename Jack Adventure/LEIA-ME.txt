@@ -1,0 +1,7 @@
+JACK ADVENTURE 2.0 — CORREÇÃO DA TELA PRETA
+
+Esta versão foi reconstruída diretamente do ZIP original do jogo. Os arquivos do núcleo (game.js, render.js, render2.js, world.js, entities.js, data.js e db.js) foram mantidos sem alterações.
+
+Apenas foram adicionados: botão global de sair, estilo do botão e ação de logout no auth.js original.
+
+Instalação: extraia a pasta Jack Adventure para htdocs (XAMPP), mantenha a estrutura js/ e abra http://localhost/Jack Adventure/ (ou o nome da pasta que usar). Não abra index.html com duplo clique.

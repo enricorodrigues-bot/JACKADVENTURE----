@@ -1,0 +1,479 @@
+/* Estilos para o Painel de Autenticação */
+.auth-panel {
+  max-width: 420px;
+  width: 90%;
+  padding: 2rem;
+  background: rgba(15, 18, 24, 0.95);
+  border: 1px solid rgba(255, 209, 102, 0.3);
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.8), 0 0 10px rgba(255, 209, 102, 0.15);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+.auth-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.auth-form label {
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #a0aab8;
+}
+
+.auth-form input {
+  padding: 0.75rem 1rem;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.auth-form input:focus {
+  border-color: #ffd166;
+}
+
+.auth-toggle {
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+  color: #a0aab8;
+  text-align: center;
+}
+
+.auth-toggle a {
+  color: #ffd166;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.auth-msg {
+  padding: 0.6rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  margin-top: 0.8rem;
+}
+
+.auth-msg.danger {
+  background: rgba(230, 57, 70, 0.2);
+  border: 1px solid #e63946;
+  color: #ff8a93;
+}
+
+.auth-msg.good {
+  background: rgba(67, 209, 122, 0.2);
+  border: 1px solid #43d17a;
+  color: #83f3b0;
+}
+
+.full-width {
+  width: 100%;
+}
+
+:root{
+  --accent:#ffb703;
+  --accent2:#fb8500;
+  --hp:#e63946;
+  --warm:#4cc9f0;
+  --bg:#0b0e14;
+  --panel:#141a24;
+  --panel2:#1d2633;
+  --panel3:#26313f;
+  --text:#e7ecf3;
+  --muted:#8a97a8;
+  --good:#43d17a;
+  --danger:#ff5a5f;
+  --cyan:#00f0ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;
+  font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif;color:var(--text)}
+#game-wrap{position:relative;width:100vw;height:100vh;overflow:hidden}
+canvas#game{display:block;width:100%;height:100%;background:#0b0e14;cursor:crosshair}
+.hidden{display:none !important}
+
+/* ================= HUD ================= */
+#hud{position:absolute;inset:0;pointer-events:none;z-index:5}
+.hud-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;
+  align-items:flex-start;padding:14px 20px;gap:16px;
+  background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,0))}
+.hud-left{display:flex;flex-direction:column;gap:8px;min-width:240px}
+.stat-bar{display:flex;align-items:center;gap:8px}
+.stat-label{font-size:11px;font-weight:bold;width:52px;color:var(--muted);letter-spacing:1px}
+.bar{flex:1;height:14px;background:rgba(255,255,255,.12);border-radius:8px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.15)}
+.fill{height:100%;width:100%;transition:width .18s linear;border-radius:8px}
+.fill.hp{background:linear-gradient(90deg,#ff5a5f,#e63946)}
+.fill.warm{background:linear-gradient(90deg,#4cc9f0,#4361ee)}
+.stat-val{font-size:12px;font-weight:bold;width:34px;text-align:right}
+
+#items-row{display:flex;gap:8px;margin-top:2px}
+.item-slot{display:flex;align-items:center;gap:5px;background:rgba(12,16,22,.7);
+  border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:3px 8px;font-size:12px;font-weight:bold}
+.item-slot .key{background:var(--accent);color:#20140a;border-radius:4px;padding:0 5px;font-size:10px}
+.item-slot .ico{color:var(--good)}
+
+.hud-center{text-align:center;flex:1}
+#phase-name{font-size:15px;font-weight:bold;letter-spacing:3px;color:var(--accent);text-shadow:0 2px 6px #000}
+#clock-wrap{font-size:20px;font-weight:bold;margin-top:2px;text-shadow:0 2px 6px #000}
+#dist-wrap{font-size:12px;color:var(--muted);margin-top:2px}
+#dist-wrap .sep{opacity:.5;margin:0 4px}
+#checkpoint{color:var(--good);font-weight:bold}
+
+.hud-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:190px}
+#coins-wrap{font-size:22px;font-weight:bold;color:var(--accent);text-shadow:0 2px 6px #000}
+.coin-icon{color:var(--accent2)}
+#weapon-wrap{font-size:13px}
+#ammo-wrap{font-size:18px;font-weight:bold}
+#ammo-wrap.empty{color:var(--danger)}
+
+#wave-info{position:absolute;top:104px;left:0;right:0;text-align:center;font-size:13px;
+  color:var(--danger);font-weight:bold;text-shadow:0 2px 6px #000;letter-spacing:1px}
+#hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:12px;
+  color:var(--muted);text-shadow:0 1px 3px #000}
+#hint b{color:var(--accent)}
+
+#toast-area{position:absolute;top:136px;left:0;right:0;display:flex;flex-direction:column;
+  align-items:center;gap:6px;pointer-events:none}
+.toast{background:rgba(20,26,36,.92);border:1px solid rgba(255,255,255,.15);padding:8px 16px;
+  border-radius:10px;font-size:14px;font-weight:bold;
+  animation:toastIn .28s ease, toastOut .4s ease 1.6s forwards;box-shadow:0 6px 20px rgba(0,0,0,.55)}
+.toast.good{color:var(--good);border-color:rgba(67,209,122,.5)}
+.toast.bad{color:var(--danger);border-color:rgba(255,90,95,.5)}
+.toast.info{color:var(--accent)}
+@keyframes toastIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-12px)}}
+
+#save-flash{position:absolute;bottom:36px;right:22px;font-size:12px;font-weight:bold;
+  color:var(--good);opacity:0}
+#save-flash.show{animation:saveBlink 1.6s ease forwards}
+@keyframes saveBlink{0%{opacity:0}15%{opacity:1}70%{opacity:1}100%{opacity:0}}
+
+/* ================= BANNER ================= */
+#banner{position:absolute;top:22%;left:0;right:0;text-align:center;z-index:8;pointer-events:none}
+#banner-title{font-size:58px;font-weight:bold;letter-spacing:8px;color:#fff;
+  text-shadow:0 0 26px rgba(255,183,3,.65),0 6px 22px #000}
+#banner-sub{font-size:16px;color:var(--accent);letter-spacing:3px;margin-top:6px;text-shadow:0 2px 10px #000}
+#banner.show #banner-title{animation:bannerIn .7s cubic-bezier(.2,1.4,.4,1)}
+#banner.show #banner-sub{animation:bannerIn .7s .1s cubic-bezier(.2,1.4,.4,1) backwards}
+@keyframes bannerIn{from{opacity:0;transform:scale(.75) translateY(20px);filter:blur(8px)}
+  to{opacity:1;transform:none;filter:none}}
+
+/* ================= OVERLAYS ================= */
+.overlay{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 40%,rgba(10,14,20,.85),rgba(0,0,0,.95));padding:20px}
+.overlay.soft{background:radial-gradient(circle at 50% 45%,rgba(60,6,10,.6),rgba(0,0,0,.86))}
+.panel{background:var(--panel);border:1px solid rgba(255,255,255,.1);border-radius:18px;
+  padding:30px 36px;max-width:560px;width:100%;text-align:center;
+  box-shadow:0 24px 80px rgba(0,0,0,.65);max-height:94vh;overflow-y:auto}
+.panel.wide{max-width:880px}
+.panel.small{max-width:430px}
+.title{font-size:50px;letter-spacing:4px;line-height:.95}
+.title span{color:var(--accent);display:block;font-size:38px}
+.subtitle{color:var(--muted);margin:12px 0 6px;font-size:14px}
+#menu-story{color:var(--text);font-size:13px;line-height:1.6;margin:12px 0 16px;text-align:left;
+  background:var(--panel2);padding:14px 16px;border-radius:12px;border-left:3px solid var(--accent)}
+#menu-story b{color:var(--accent)}
+h2{font-size:28px;letter-spacing:2px;margin-bottom:8px}
+h2.danger{color:var(--danger)}
+h2.win{color:var(--good)}
+p{color:var(--muted);font-size:14px;margin-bottom:8px;line-height:1.5}
+p.tiny{font-size:12px;opacity:.8;margin:6px 0 0}
+p.loss{color:var(--accent);font-weight:bold}
+
+.btn{cursor:pointer;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 22px;
+  font-size:15px;font-weight:bold;background:var(--panel2);color:var(--text);letter-spacing:1px;
+  margin:5px;transition:transform .1s,background .15s,filter .15s;font-family:inherit}
+.btn:hover:not(:disabled){background:var(--panel3);transform:translateY(-1px)}
+.btn.big{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#20140a;font-size:18px;padding:14px 32px}
+.btn.big:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.18);color:var(--muted)}
+.btn.ghost:hover{color:var(--text)}
+.btn.danger{background:rgba(255,90,95,.14);border-color:rgba(255,90,95,.4);color:var(--danger)}
+.btn.small{padding:8px 14px;font-size:12px;margin:3px}
+.btn.poor{opacity:.55}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+
+.controls-help{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px;margin-top:20px;
+  font-size:12px;color:var(--muted);text-align:left}
+.controls-help b{color:var(--accent)}
+
+.slot-picker{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 8px;
+  font-size:13px;color:var(--muted)}
+.slot-pick{cursor:pointer;width:34px;height:34px;border-radius:9px;font-weight:bold;font-size:14px;
+  background:var(--panel2);border:1px solid rgba(255,255,255,.12);color:var(--muted);font-family:inherit}
+.slot-pick.active{background:var(--accent);color:#20140a;border-color:var(--accent)}
+#menu-save-info{font-size:12px;color:var(--muted);margin-bottom:14px}
+#menu-save-info b{color:var(--accent)}
+
+.stat-list{background:var(--panel2);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:13px}
+.stat-list div{display:flex;justify-content:space-between;padding:3px 0}
+.stat-list .k{color:var(--muted)}
+.stat-list span:last-child{color:var(--accent);font-weight:bold}
+
+/* ================= SLOTS ================= */
+.slot-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0}
+.slot{background:var(--panel2);border:1px solid rgba(255,255,255,.1);border-radius:14px;
+  padding:14px;text-align:left}
+.slot.empty{opacity:.75;border-style:dashed}
+.slot-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;
+  padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,.08)}
+.slot-head b{letter-spacing:1px}
+.slot-head span{color:var(--accent);font-size:11px;font-weight:bold}
+.slot-body{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:11.5px}
+.slot-body div{display:flex;justify-content:space-between}
+.slot-body div.full{grid-column:1/-1;justify-content:center;margin-top:4px}
+.slot-body span{color:var(--muted)}
+.slot-body b{color:var(--text)}
+.slot-date{font-size:10.5px;color:var(--muted);margin-top:8px}
+.slot-empty{font-size:12px;color:var(--muted);padding:14px 0;text-align:center}
+.slot-actions{display:flex;flex-wrap:wrap;gap:2px;margin-top:8px}
+.ok{color:var(--good);font-weight:bold}
+.db-info{grid-column:1/-1;font-size:11px;color:var(--muted);text-align:center;margin-top:2px}
+.loading{grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px;padding:20px}
+.row-btns{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+
+/* ================= LOJA ================= */
+.shop-sub{margin-bottom:6px}
+.shop-coins{font-size:20px;font-weight:bold;color:var(--accent);margin-bottom:12px}
+.shop-tabs{display:flex;gap:6px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+.shop-tab{cursor:pointer;background:var(--panel2);border:1px solid rgba(255,255,255,.1);
+  color:var(--muted);border-radius:20px;padding:7px 18px;font-size:12px;font-weight:bold;
+  letter-spacing:1px;font-family:inherit;transition:background .15s,color .15s}
+.shop-tab:hover{color:var(--text)}
+.shop-tab.active{background:var(--accent);color:#20140a;border-color:var(--accent)}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;
+  margin-bottom:18px;max-height:52vh;overflow-y:auto;padding-right:6px}
+.shop-item{background:var(--panel2);border:1px solid rgba(255,255,255,.1);border-radius:12px;
+  padding:13px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.shop-item h3{font-size:15px}
+.shop-item .desc{font-size:11.5px;color:var(--muted);flex:1;line-height:1.5}
+.shop-item .desc b{color:var(--text)}
+.shop-item .price{font-size:15px;font-weight:bold;color:var(--accent)}
+.shop-item .buy{align-self:flex-start;margin:2px 0 0}
+.shop-item.owned{opacity:.75}
+.shop-item.owned .buy{background:rgba(67,209,122,.18);border-color:rgba(67,209,122,.45);color:var(--good)}
+.tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;
+  background:rgba(255,183,3,.18);color:var(--accent);font-weight:bold;letter-spacing:1px;align-self:flex-start}
+
+/* ================= MORTE ================= */
+.respawn-bar{height:6px;background:rgba(255,255,255,.12);border-radius:4px;overflow:hidden;margin:14px 0 4px}
+.respawn-fill{height:100%;background:linear-gradient(90deg,var(--danger),var(--accent));
+  width:0;animation:respawn 1.5s linear forwards}
+@keyframes respawn{to{width:100%}}
+
+/* scrollbars */
+::-webkit-scrollbar{width:9px}
+::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:6px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.3)}
+
+@media(max-width:640px){
+  .title{font-size:38px}.title span{font-size:28px}
+  #banner-title{font-size:36px;letter-spacing:4px}
+  .hud-top{padding:10px 12px;gap:8px}
+  .hud-left,.hud-right{min-width:0}
+  #coins-wrap{font-size:18px}
+  .controls-help{grid-template-columns:1fr 1fr}
+  .panel{padding:22px 18px}
+}
+/* =====================================================================
+   ESTILOS DOS FORMULÁRIOS DE LOGIN E CADASTRO
+   ===================================================================== */
+.auth-panel {
+  max-width: 420px;
+  width: 90%;
+  padding: 2.2rem 1.8rem;
+  background: rgba(15, 18, 24, 0.96);
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.9), 0 0 12px rgba(255, 209, 102, 0.2);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.2rem;
+  text-align: left;
+}
+
+.auth-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.auth-form label {
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #a0aab8;
+}
+
+.auth-form input {
+  padding: 0.7rem 0.9rem;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.auth-form input:focus {
+  border-color: #ffd166;
+}
+
+.auth-toggle {
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+  color: #a0aab8;
+  text-align: center;
+}
+
+.auth-toggle a {
+  color: #ffd166;
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.auth-msg {
+  padding: 0.6rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  margin-top: 0.8rem;
+  text-align: center;
+}
+
+.auth-msg.danger {
+  background: rgba(230, 57, 70, 0.25);
+  border: 1px solid #e63946;
+  color: #ff8a93;
+}
+
+.auth-msg.good {
+  background: rgba(67, 209, 122, 0.25);
+  border: 1px solid #43d17a;
+  color: #83f3b0;
+}
+
+.full-width {
+  width: 100%;
+} 
+/* =====================================================================
+   ESTILOS DOS FORMULÁRIOS DE LOGIN E CADASTRO
+   ===================================================================== */
+.auth-panel {
+  max-width: 420px;
+  width: 90%;
+  padding: 2.2rem 1.8rem;
+  background: rgba(15, 18, 24, 0.96);
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.9), 0 0 12px rgba(255, 209, 102, 0.2);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.2rem;
+  text-align: left;
+}
+
+.auth-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.auth-form label {
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #a0aab8;
+}
+
+.auth-form input {
+  padding: 0.7rem 0.9rem;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.auth-form input:focus {
+  border-color: #ffd166;
+}
+
+.auth-toggle {
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+  color: #a0aab8;
+  text-align: center;
+}
+
+.auth-toggle a {
+  color: #ffd166;
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.auth-msg {
+  padding: 0.6rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  margin-top: 0.8rem;
+  text-align: center;
+}
+
+.auth-msg.danger {
+  background: rgba(230, 57, 70, 0.25);
+  border: 1px solid #e63946;
+  color: #ff8a93;
+}
+
+.auth-msg.good {
+  background: rgba(67, 209, 122, 0.25);
+  border: 1px solid #43d17a;
+  color: #83f3b0;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* Botao de sair da conta — fixo em todas as telas autenticadas */
+.global-logout {
+  position: fixed; top: 14px; right: 18px; z-index: 10000;
+  padding: 9px 15px; border: 1px solid rgba(255,255,255,.28);
+  border-radius: 9px; background: #a82636; color: #fff;
+  font: 700 12px/1.2 'Trebuchet MS','Segoe UI',sans-serif;
+  letter-spacing: .06em; cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0,0,0,.4);
+}
+.global-logout:hover { background: #d13a4c; transform: translateY(-1px); }
+.global-logout:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.global-logout.hidden { display: none !important; }
+@media(max-width:640px) { .global-logout { top:8px; right:8px; padding:8px 10px; font-size:10px; } }
